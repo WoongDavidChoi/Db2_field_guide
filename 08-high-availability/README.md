@@ -1,8 +1,10 @@
-# 고가용성 (HADR, TSA)
+# High Availability (HADR, TSA)
 
-| 문서 | 내용 | English |
+[한국어](./README.kr.md) | **English**
+
+| Note | Description | Korean |
 | --- | --- | --- |
-| [hadr-load-copy-yes.md](hadr-load-copy-yes.md) | LOAD COPY YES IN HADR |  |
-| [hadr-network-throughput-test.md](hadr-network-throughput-test.md) | HADR 네트워크 처리량 테스트 (python socket + dd) | [EN](hadr-network-throughput-test.en.md) |
-| [hadr-reads-on-standby.md](hadr-reads-on-standby.md) | HADR Reads on Standby Setup |  |
-| [tsa-network-vip.md](tsa-network-vip.md) | TSA(db2haicu) 네트워크와 가상 IP | [EN](tsa-network-vip.en.md) |
+| [hadr-load-copy-yes.md](hadr-load-copy-yes.md) | LOAD COPY YES in HADR |  |
+| [hadr-network-throughput-test.en.md](hadr-network-throughput-test.en.md) | HADR Network Throughput Test (python socket + dd) | [KO](hadr-network-throughput-test.md) |
+| [hadr-reads-on-standby.md](hadr-reads-on-standby.md) | Setting Up HADR Reads on Standby |  |
+| [tsa-network-vip.en.md](tsa-network-vip.en.md) | TSA (db2haicu) Networks and the Virtual IP | [KO](tsa-network-vip.md) |

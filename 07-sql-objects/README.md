@@ -1,11 +1,13 @@
-# SQL과 객체
+# SQL and Objects
 
-| 문서 | 내용 | English |
+[한국어](./README.kr.md) | **English**
+
+| Note | Description | Korean |
 | --- | --- | --- |
-| [check-authorities.md](check-authorities.md) | 권한(authority/privilege) 조회 |  |
-| [compression-options.md](compression-options.md) | 압축 옵션 종류 |  |
-| [db-paths.md](db-paths.md) | DB 경로와 DIAGPATH 확인 |  |
-| [invalid-object-repro.md](invalid-object-repro.md) | Invalid 객체 재현 |  |
-| [registry-values-in-memory.md](registry-values-in-memory.md) | Applied db2set registry check |  |
-| [routine-package-name.md](routine-package-name.md) | check package name |  |
-| [set-integrity-pending.md](set-integrity-pending.md) | Set integrity pending 재현 | [EN](set-integrity-pending.en.md) |
+| [check-authorities.md](check-authorities.md) | Checking Authorities and Privileges | Korean only |
+| [compression-options.md](compression-options.md) | Types of Compression Options | Korean only |
+| [db-paths.md](db-paths.md) | Checking Database Paths and DIAGPATH | Korean only |
+| [invalid-object-repro.md](invalid-object-repro.md) | Reproducing Invalid Objects | Korean only |
+| [registry-values-in-memory.md](registry-values-in-memory.md) | Checking the Applied db2set Registry Values |  |
+| [routine-package-name.md](routine-package-name.md) | Checking the Package Name of a Routine |  |
+| [set-integrity-pending.en.md](set-integrity-pending.en.md) | Reproducing Set Integrity Pending | [KO](set-integrity-pending.md) |

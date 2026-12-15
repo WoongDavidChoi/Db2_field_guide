@@ -13,15 +13,15 @@ Db2 for Linux, UNIX and Windows를 지원하면서 직접 테스트하고 정리
 
 | 폴더 | 주제 | 문서 수 |
 | --- | --- | --- |
-| [01-diagnostics](01-diagnostics/) | 진단 (trace, db2diag, core, FODC) | 9 |
-| [02-query-tuning](02-query-tuning/) | 쿼리 튜닝 (explain, access plan) | 4 |
-| [03-monitoring-performance](03-monitoring-performance/) | 모니터링과 성능 | 9 |
-| [04-locking](04-locking/) | Lock | 7 |
-| [05-backup-recovery](05-backup-recovery/) | 백업과 복구 | 6 |
-| [06-storage](06-storage/) | 스토리지 | 4 |
-| [07-sql-objects](07-sql-objects/) | SQL과 객체 | 7 |
-| [08-high-availability](08-high-availability/) | 고가용성 (HADR, TSA) | 4 |
-| [09-jdbc](09-jdbc/) | JDBC / Java | 3 |
+| [01-diagnostics](01-diagnostics/README.kr.md) | 진단 (trace, db2diag, core, FODC) | 9 |
+| [02-query-tuning](02-query-tuning/README.kr.md) | 쿼리 튜닝 (explain, access plan) | 4 |
+| [03-monitoring-performance](03-monitoring-performance/README.kr.md) | 모니터링과 성능 | 9 |
+| [04-locking](04-locking/README.kr.md) | Lock | 7 |
+| [05-backup-recovery](05-backup-recovery/README.kr.md) | 백업과 복구 | 6 |
+| [06-storage](06-storage/README.kr.md) | 스토리지 | 4 |
+| [07-sql-objects](07-sql-objects/README.kr.md) | SQL과 객체 | 7 |
+| [08-high-availability](08-high-availability/README.kr.md) | 고가용성 (HADR, TSA) | 4 |
+| [09-jdbc](09-jdbc/README.kr.md) | JDBC / Java | 3 |
 
 총 53개 문서 (영어 번역본 15개 별도)
 
