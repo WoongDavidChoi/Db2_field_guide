@@ -1,108 +1,110 @@
 # Db2 LUW Tech Notes
 
-Db2 for Linux, UNIX and Windows를 지원하면서 직접 테스트하고 정리한 기술 노트 모음입니다.
-진단, 성능, lock, 백업/복구, HADR, JDBC 등 실무에서 자주 만나는 주제를 다룹니다.
+[한국어](./README.kr.md) | **English**
 
-> 예제의 호스트 이름, IP, 사용자, 경로는 실제 환경과 무관한 값으로 바꿔 두었습니다. 버전에 따라 동작이 다를 수 있으니 공식 문서와 함께 확인하세요.
+A collection of technical notes that I tested and wrote up myself while supporting Db2 for Linux, UNIX and Windows.
+They cover topics that come up often in practice: diagnostics, performance, locking, backup and recovery, HADR, JDBC and more.
 
-일부 문서는 영어 번역본(`*.en.md`)이 함께 있습니다.
+> Host names, IP addresses, users and paths in the examples have been replaced with values unrelated to any real environment. Behavior can differ between versions, so check the official documentation as well.
 
-## 목차
+Some notes have an English translation (`*.en.md`). In the list below, notes marked *(Korean)* have not been translated yet.
 
-| 폴더 | 주제 | 문서 수 |
+## Contents
+
+| Folder | Topic | Notes |
 | --- | --- | --- |
-| [01-diagnostics](01-diagnostics/) | 진단 (trace, db2diag, core, FODC) | 9 |
-| [02-query-tuning](02-query-tuning/) | 쿼리 튜닝 (explain, access plan) | 4 |
-| [03-monitoring-performance](03-monitoring-performance/) | 모니터링과 성능 | 9 |
-| [04-locking](04-locking/) | Lock | 7 |
-| [05-backup-recovery](05-backup-recovery/) | 백업과 복구 | 6 |
-| [06-storage](06-storage/) | 스토리지 | 4 |
-| [07-sql-objects](07-sql-objects/) | SQL과 객체 | 7 |
-| [08-high-availability](08-high-availability/) | 고가용성 (HADR, TSA) | 4 |
+| [01-diagnostics](01-diagnostics/) | Diagnostics (trace, db2diag, core, FODC) | 9 |
+| [02-query-tuning](02-query-tuning/) | Query Tuning (explain, access plan) | 4 |
+| [03-monitoring-performance](03-monitoring-performance/) | Monitoring and Performance | 9 |
+| [04-locking](04-locking/) | Locking | 7 |
+| [05-backup-recovery](05-backup-recovery/) | Backup and Recovery | 6 |
+| [06-storage](06-storage/) | Storage | 4 |
+| [07-sql-objects](07-sql-objects/) | SQL and Objects | 7 |
+| [08-high-availability](08-high-availability/) | High Availability (HADR, TSA) | 4 |
 | [09-jdbc](09-jdbc/) | JDBC / Java | 3 |
 
-총 53개 문서 (영어 번역본 15개 별도)
+53 notes in total (plus 15 English translations)
 
-### 진단 (trace, db2diag, core, FODC)
+### Diagnostics (trace, db2diag, core, FODC)
 
-- [AIX: 코어 파일에서 dbx로 스택 보기](01-diagnostics/aix-core-to-dbx.md)
-- [snapcore: 왜 필요하고 어떻게 쓰나](01-diagnostics/aix-snapcore.md) ([EN](01-diagnostics/aix-snapcore.en.md))
-- [코어 덤프 활성화와 FODC 덤프 경로 설정](01-diagnostics/core-dump-setup.md) ([EN](01-diagnostics/core-dump-setup.en.md))
-- [db2diag 로그 필터링](01-diagnostics/db2diag-filtering.md)
-- [db2fodc -cpu full에서 CPU 상위 EDU 찾기](01-diagnostics/db2fodc-cpu-full-top-edus.md) ([EN](01-diagnostics/db2fodc-cpu-full-top-edus.en.md))
-- [db2pd -stack all dumpdir로 스택 수집](01-diagnostics/db2pd-stack-dumpdir.md)
-- [db2trc 기본 사용법](01-diagnostics/db2trc-basics.md)
-- [특정 에러 시점에 db2trc 자동 덤프/중지 (db2pdcfg + db2cos)](01-diagnostics/db2trc-stop-on-error-with-db2pdcfg.md)
-- [실제 SEGV와 kill -11의 차이 (Db2 시그널 핸들러)](01-diagnostics/signal-handler-segv-vs-kill.md) ([EN](01-diagnostics/signal-handler-segv-vs-kill.en.md))
+- [AIX: Viewing the Stack from a Core File with dbx](01-diagnostics/aix-core-to-dbx.md) *(Korean)*
+- [snapcore: Why You Need It and How to Use It](01-diagnostics/aix-snapcore.en.md) ([KO](01-diagnostics/aix-snapcore.md))
+- [Enabling Core Dumps and Setting the FODC Dump Path](01-diagnostics/core-dump-setup.en.md) ([KO](01-diagnostics/core-dump-setup.md))
+- [Filtering the db2diag Log](01-diagnostics/db2diag-filtering.md) *(Korean)*
+- [Finding the Top CPU EDUs in db2fodc -cpu full](01-diagnostics/db2fodc-cpu-full-top-edus.en.md) ([KO](01-diagnostics/db2fodc-cpu-full-top-edus.md))
+- [Collecting Stacks with db2pd -stack all dumpdir](01-diagnostics/db2pd-stack-dumpdir.md) *(Korean)*
+- [db2trc Basics](01-diagnostics/db2trc-basics.md) *(Korean)*
+- [Automatically Dumping/Stopping db2trc on a Specific Error (db2pdcfg + db2cos)](01-diagnostics/db2trc-stop-on-error-with-db2pdcfg.md) *(Korean)*
+- [A Real SEGV vs. kill -11 (Db2 Signal Handler)](01-diagnostics/signal-handler-segv-vs-kill.en.md) ([KO](01-diagnostics/signal-handler-segv-vs-kill.md))
 
-### 쿼리 튜닝 (explain, access plan)
+### Query Tuning (explain, access plan)
 
-- [Explain: db2exfmt와 패키지 캐시에서 access plan 얻기](02-query-tuning/explain-and-access-plan.md) ([EN](02-query-tuning/explain-and-access-plan.en.md))
-- [실행된 SQL의 parameter marker 값 찾기](02-query-tuning/parameter-marker-values.md) ([EN](02-query-tuning/parameter-marker-values.en.md))
-- [프로시저/함수 안의 SQL plan 모두 수집하기](02-query-tuning/routine-sql-explain.md) ([EN](02-query-tuning/routine-sql-explain.en.md))
-- [Section actuals 수집](02-query-tuning/section-actuals.md) ([EN](02-query-tuning/section-actuals.en.md))
+- [Explain: db2exfmt and Getting the Access Plan from the Package Cache](02-query-tuning/explain-and-access-plan.en.md) ([KO](02-query-tuning/explain-and-access-plan.md))
+- [Finding the Parameter Marker Values of an Executed Statement](02-query-tuning/parameter-marker-values.en.md) ([KO](02-query-tuning/parameter-marker-values.md))
+- [Collecting the Plans of Every SQL Statement Inside a Procedure or Function](02-query-tuning/routine-sql-explain.en.md) ([KO](02-query-tuning/routine-sql-explain.md))
+- [Collecting Section Actuals](02-query-tuning/section-actuals.en.md) ([KO](02-query-tuning/section-actuals.md))
 
-### 모니터링과 성능
+### Monitoring and Performance
 
-- [Bufferpool hit ratio calculation](03-monitoring-performance/bufferpool-hit-ratio.md)
-- [db2mon으로 성능 데이터 수집과 해석](03-monitoring-performance/db2mon.md)
-- [db2pd memory check](03-monitoring-performance/db2pd-memory-tracking.md)
-- [High cpu data collection](03-monitoring-performance/high-cpu-data-collection.md)
-- [log usage and oldest transaction check](03-monitoring-performance/log-space-usage.md)
-- [MON_GET 결과를 export해서 다른 DB에서 분석](03-monitoring-performance/mon-get-export-load.md)
-- [Sort memory 모델 (shared / private / hybrid)](03-monitoring-performance/sort-memory-model.md) ([EN](03-monitoring-performance/sort-memory-model.en.md))
-- [Temp tablespace를 가장 많이 쓰는 애플리케이션 찾기](03-monitoring-performance/temp-tablespace-top-consumer.md)
-- [Windows 성능 데이터 수집](03-monitoring-performance/windows-perf-data-collection.md) ([EN](03-monitoring-performance/windows-perf-data-collection.en.md))
+- [Calculating the Buffer Pool Hit Ratio](03-monitoring-performance/bufferpool-hit-ratio.md)
+- [Collecting and Interpreting Performance Data with db2mon](03-monitoring-performance/db2mon.md) *(Korean)*
+- [Checking Memory with db2pd](03-monitoring-performance/db2pd-memory-tracking.md)
+- [Collecting Data for High CPU](03-monitoring-performance/high-cpu-data-collection.md)
+- [Checking Log Usage and the Oldest Transaction](03-monitoring-performance/log-space-usage.md)
+- [Exporting MON_GET Results and Analyzing Them in Another Database](03-monitoring-performance/mon-get-export-load.md) *(Korean)*
+- [Sort Memory Models (Shared / Private / Hybrid)](03-monitoring-performance/sort-memory-model.en.md) ([KO](03-monitoring-performance/sort-memory-model.md))
+- [Finding the Application That Uses the Most Temporary Table Space](03-monitoring-performance/temp-tablespace-top-consumer.md) *(Korean)*
+- [Collecting Performance Data on Windows](03-monitoring-performance/windows-perf-data-collection.en.md) ([KO](03-monitoring-performance/windows-perf-data-collection.md))
 
-### Lock
+### Locking
 
-- [DB2_CAPTURE_LOCKTIMEOUT (old way but still working)](04-locking/db2-capture-locktimeout.md)
-- [DB2_EVALUNCOMMITTED 동작 비교](04-locking/db2-evaluncommitted.md)
-- [db2pd -lock / -wlock / -eve comparison](04-locking/db2pd-lock-wlock-eve.md)
-- [Deadlock technote Scratchpad & Test Cases](04-locking/deadlock-event-monitor.md)
-- [2 types of Lock escalation](04-locking/lock-escalation.md)
-- [Locking event monitor Scratchpad & Test Cases](04-locking/lock-timeout-event-monitor.md)
-- [Lockname 해석](04-locking/lockname-decoding.md) ([EN](04-locking/lockname-decoding.en.md))
+- [DB2_CAPTURE_LOCKTIMEOUT (Old Way but Still Working)](04-locking/db2-capture-locktimeout.md)
+- [Comparing DB2_EVALUNCOMMITTED Behavior](04-locking/db2-evaluncommitted.md) *(Korean)*
+- [Comparing db2pd -lock / -wlock / -eve](04-locking/db2pd-lock-wlock-eve.md)
+- [Deadlock Technote Scratchpad and Test Cases](04-locking/deadlock-event-monitor.md) *(Korean)*
+- [Two Types of Lock Escalation](04-locking/lock-escalation.md)
+- [Locking Event Monitor Scratchpad and Test Cases](04-locking/lock-timeout-event-monitor.md)
+- [Decoding a Lock Name](04-locking/lockname-decoding.en.md) ([KO](04-locking/lockname-decoding.md))
 
-### 백업과 복구
+### Backup and Recovery
 
-- [백업 진행 상황 모니터링](05-backup-recovery/backup-progress-monitoring.md)
+- [Monitoring Backup Progress](05-backup-recovery/backup-progress-monitoring.md) *(Korean)*
 - [db2fmtlog](05-backup-recovery/db2fmtlog.md)
-- [LIST HISTORY 코드표](05-backup-recovery/list-history-codes.md)
-- [Overflow log path 활용](05-backup-recovery/overflow-logpath.md) ([EN](05-backup-recovery/overflow-logpath.en.md))
-- [Rollforward 동작 노트 (bad log, logtarget)](05-backup-recovery/rollforward-behaviour-notes.md)
-- [테이블스페이스 레벨 restore와 rollforward 시나리오](05-backup-recovery/tablespace-level-recovery.md)
+- [LIST HISTORY Code Reference](05-backup-recovery/list-history-codes.md) *(Korean)*
+- [Using the Overflow Log Path](05-backup-recovery/overflow-logpath.en.md) ([KO](05-backup-recovery/overflow-logpath.md))
+- [Notes on Rollforward Behavior (bad log, logtarget)](05-backup-recovery/rollforward-behaviour-notes.md) *(Korean)*
+- [Table Space-Level Restore and Rollforward Scenarios](05-backup-recovery/tablespace-level-recovery.md) *(Korean)*
 
-### 스토리지
+### Storage
 
-- [Automatic storage behaviour (stripe set)](06-storage/automatic-storage-behavior.md)
-- [db2relocatedb - move db files](06-storage/db2relocatedb.md)
-- [Lower High water mark](06-storage/high-water-mark.md)
-- [Converting a regular DB2 DMS tablespace to LARGE](06-storage/regular-to-large-tablespace.md)
+- [Automatic Storage Behavior (Stripe Set)](06-storage/automatic-storage-behavior.md)
+- [Moving Database Files with db2relocatedb](06-storage/db2relocatedb.md)
+- [Lowering the High Water Mark](06-storage/high-water-mark.md)
+- [Converting a Regular DMS Table Space to LARGE](06-storage/regular-to-large-tablespace.md)
 
-### SQL과 객체
+### SQL and Objects
 
-- [권한(authority/privilege) 조회](07-sql-objects/check-authorities.md)
-- [압축 옵션 종류](07-sql-objects/compression-options.md)
-- [DB 경로와 DIAGPATH 확인](07-sql-objects/db-paths.md)
-- [Invalid 객체 재현](07-sql-objects/invalid-object-repro.md)
-- [Applied db2set registry check](07-sql-objects/registry-values-in-memory.md)
-- [check package name](07-sql-objects/routine-package-name.md)
-- [Set integrity pending 재현](07-sql-objects/set-integrity-pending.md) ([EN](07-sql-objects/set-integrity-pending.en.md))
+- [Checking Authorities and Privileges](07-sql-objects/check-authorities.md) *(Korean)*
+- [Types of Compression Options](07-sql-objects/compression-options.md) *(Korean)*
+- [Checking Database Paths and DIAGPATH](07-sql-objects/db-paths.md) *(Korean)*
+- [Reproducing Invalid Objects](07-sql-objects/invalid-object-repro.md) *(Korean)*
+- [Checking the Applied db2set Registry Values](07-sql-objects/registry-values-in-memory.md)
+- [Checking the Package Name of a Routine](07-sql-objects/routine-package-name.md)
+- [Reproducing Set Integrity Pending](07-sql-objects/set-integrity-pending.en.md) ([KO](07-sql-objects/set-integrity-pending.md))
 
-### 고가용성 (HADR, TSA)
+### High Availability (HADR, TSA)
 
-- [LOAD COPY YES IN HADR](08-high-availability/hadr-load-copy-yes.md)
-- [HADR 네트워크 처리량 테스트 (python socket + dd)](08-high-availability/hadr-network-throughput-test.md) ([EN](08-high-availability/hadr-network-throughput-test.en.md))
-- [HADR Reads on Standby Setup](08-high-availability/hadr-reads-on-standby.md)
-- [TSA(db2haicu) 네트워크와 가상 IP](08-high-availability/tsa-network-vip.md) ([EN](08-high-availability/tsa-network-vip.en.md))
+- [LOAD COPY YES in HADR](08-high-availability/hadr-load-copy-yes.md)
+- [HADR Network Throughput Test (python socket + dd)](08-high-availability/hadr-network-throughput-test.en.md) ([KO](08-high-availability/hadr-network-throughput-test.md))
+- [Setting Up HADR Reads on Standby](08-high-availability/hadr-reads-on-standby.md)
+- [TSA (db2haicu) Networks and the Virtual IP](08-high-availability/tsa-network-vip.en.md) ([KO](08-high-availability/tsa-network-vip.md))
 
 ### JDBC / Java
 
-- [Java 저장 프로시저 만들고 JAR로 배포하기](09-jdbc/java-stored-procedure.md)
-- [JDK와 JCC 드라이버 버전 확인](09-jdbc/jcc-version-check.md)
-- [JDBC isolation level과 실제 적용 확인](09-jdbc/jdbc-isolation-level.md)
+- [Creating a Java Stored Procedure and Deploying It as a JAR](09-jdbc/java-stored-procedure.md) *(Korean)*
+- [Checking the JDK and JCC Driver Versions](09-jdbc/jcc-version-check.md) *(Korean)*
+- [JDBC Isolation Levels and Verifying What Is Applied](09-jdbc/jdbc-isolation-level.md) *(Korean)*
 
-## 참고
+## References
 
-- [Db2 for LUW 공식 문서](https://www.ibm.com/docs/en/db2)
+- [Db2 for LUW official documentation](https://www.ibm.com/docs/en/db2)
