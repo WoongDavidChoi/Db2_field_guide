@@ -1,4 +1,4 @@
-# Db2 LUW Tech Notes
+# Db2 LUW Field Guide
 
 A collection of technical notes that I tested and wrote up myself while supporting Db2 for Linux, UNIX and Windows.
 They cover topics that come up often in practice: diagnostics, performance, locking, backup and recovery, HADR, JDBC and more.
