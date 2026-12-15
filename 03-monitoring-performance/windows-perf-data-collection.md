@@ -1,13 +1,11 @@
-# Windows 성능 데이터 수집
+# Collecting Performance Data on Windows
 
-**한국어** | [English](./windows-perf-data-collection.en.md)
+How to gather the data Db2 support needs when CPU is high or performance is poor on Windows.
+Related technote: <https://www.ibm.com/support/pages/node/1284136>
 
-Windows에서 CPU 사용률이 높거나 성능이 나쁠 때 Db2 support에 보낼 데이터를 모으는 방법입니다.
-참고 technote: <https://www.ibm.com/support/pages/node/1284136>
+## 1. Collect three times, one minute apart
 
-## 1. 1분 간격으로 세 번 수집
-
-관리자 권한 Db2 명령 창에서 실행합니다. 파일 이름에 날짜와 시간이 들어가도록 `%DATE%`, `%TIME%`를 씁니다.
+Run these in a Db2 command window with administrator rights. `%DATE%` and `%TIME%` put the date and time into the file names.
 
 ```
 db2 connect to <dbname>
@@ -18,19 +16,19 @@ db2pd -stack all
 db2 -tvf db2mon.sql > db2mon_"%DATE:/=_%_%TIME::=-%".out
 ```
 
-위 네 줄을 1분 간격으로 세 번 반복합니다.
+Repeat these four lines three times, one minute apart.
 
-- `typeperf`: 프로세스별, 스레드별 CPU 사용률 (`.blg`는 Windows 성능 모니터로 엽니다)
-- `db2pd -eve`: EDU, 에이전트, 애플리케이션 정보
-- `db2pd -stack all`: 모든 EDU의 스택
-- `db2mon.sql`: Db2 내부 지표 (`sqllib/samples/perf`에 있음. 자세한 내용은 [db2mon.md](db2mon.md))
+- `typeperf`: CPU usage per process and per thread (open the `.blg` file in Windows Performance Monitor)
+- `db2pd -eve`: EDU, agent and application information
+- `db2pd -stack all`: stacks of all EDUs
+- `db2mon.sql`: Db2 internal metrics (in `sqllib/samples/perf`; see [db2mon.md](db2mon.md))
 
-## 2. 스택 파일 포맷
+## 2. Format the stack files
 
-`db2pd -stack all`은 현재 디렉터리가 아니라 **DIAGPATH**에 파일을 만듭니다. Windows에서는 바이너리 형식(`<PID>.<TID>.stack.bin`)이라 `db2xprt`로 포맷해야 읽을 수 있습니다.
+`db2pd -stack all` writes its files to **DIAGPATH**, not the current directory. On Windows they are binary (`<PID>.<TID>.stack.bin`), so format them with `db2xprt` to read them.
 
 ```
 db2xprt 4194320.000.stack.bin 4194320.000.stack.fmt
 ```
 
-나머지 출력 파일은 명령을 실행한 현재 디렉터리에 생깁니다. DIAGPATH 위치는 `db2 get dbm cfg | find "DIAGPATH"`로 확인합니다.
+The other output files go to the current directory. Check where DIAGPATH is with `db2 get dbm cfg | find "DIAGPATH"`.

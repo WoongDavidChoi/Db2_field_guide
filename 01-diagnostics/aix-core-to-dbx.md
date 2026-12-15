@@ -1,4 +1,4 @@
-# AIX: 코어 파일에서 dbx로 스택 보기
+# AIX: Viewing the Stack from a Core File with dbx
 
 ## 1. get core:gencore or kill -6
 

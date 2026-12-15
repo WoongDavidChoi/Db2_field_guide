@@ -1,4 +1,4 @@
-# db2mon으로 성능 데이터 수집과 해석
+# Collecting and Interpreting Performance Data with db2mon
 
 ## db2mon study - 20210602
 

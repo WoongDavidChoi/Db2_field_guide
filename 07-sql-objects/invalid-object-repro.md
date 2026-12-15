@@ -1,4 +1,4 @@
-# Invalid 객체 재현
+# Reproducing Invalid Objects
 
 ```
 (db2inst1@aixhost) /work/test

@@ -1,16 +1,14 @@
-# TSA(db2haicu) 네트워크와 가상 IP
+# TSA (db2haicu) Networks and the Virtual IP
 
-**한국어** | [English](./tsa-network-vip.en.md)
+## 1. Public and private networks
 
-## 1. public / private network
+- With several network cards (eth0, eth1, ...) you can define a public network and a private network separately.
+- With only one card, use the public network only.
+- Put the virtual IP (VIP) that clients connect to on the **public network**.
 
-- 네트워크 카드가 여러 개(eth0, eth1, ...)면 public network와 private network를 나눠서 정의할 수 있습니다.
-- 카드가 하나뿐이면 public network만 씁니다.
-- 클라이언트가 접속하는 가상 IP(VIP)는 **public network**에 둡니다.
+## 2. Adding a virtual IP to the HADR database
 
-## 2. HADR DB에 가상 IP 추가
-
-db2haicu에서 HADR DB를 클러스터에 추가하고 나면 VIP를 만들지 묻습니다. 흐름은 아래와 같습니다.
+After the HADR database is added to the cluster, db2haicu asks whether to create a VIP. The flow looks like this:
 
 ```
 Do you want to configure a virtual IP address for the HADR database HADRDB? [1]
@@ -30,15 +28,15 @@ Adding virtual IP address 192.0.2.100 to the domain ...
 Adding virtual IP address 192.0.2.100 to the domain was successful.
 ```
 
-- VIP와 subnet mask는 선택한 네트워크의 대역과 맞아야 합니다. 맞지 않으면 거부됩니다.
-- VIP는 클라이언트 reroute 설정에 쓰는 주소와 같게 둡니다.
+- The VIP and subnet mask must match the address range of the network you pick, otherwise they are rejected.
+- Use the same address as the one in your client reroute setup.
 
-## 3. lssam으로 만들어진 리소스 확인
+## 3. Checking the created resources with lssam
 
-root로 `lssam`을 실행하면 아래와 같은 리소스 그룹이 보입니다.
+Run `lssam` as root to see resource groups like these:
 
 ```
-# 인스턴스 리소스 (노드별)
+# Instance resources (one per node)
 Online IBM.ResourceGroup:db2_db2inst1_linux01_0-rg Nominal=Online
     '- Online IBM.Application:db2_db2inst1_linux01_0-rs
         '- Online IBM.Application:db2_db2inst1_linux01_0-rs:linux01
@@ -46,7 +44,7 @@ Online IBM.ResourceGroup:db2_db2inst1_linux02_0-rg Nominal=Online
     '- Online IBM.Application:db2_db2inst1_linux02_0-rs
         '- Online IBM.Application:db2_db2inst1_linux02_0-rs:linux02
 
-# HADR DB와 VIP: primary 쪽(linux01)만 Online
+# HADR database and VIP: online only on the primary (linux01)
 Online IBM.ResourceGroup:db2_db2inst1_db2inst1_HADRDB-rg Nominal=Online
     |- Online IBM.ServiceIP:db2ip_192_0_2_100-rs
         |- Online IBM.ServiceIP:db2ip_192_0_2_100-rs:linux01
@@ -55,7 +53,7 @@ Online IBM.ResourceGroup:db2_db2inst1_db2inst1_HADRDB-rg Nominal=Online
         |- Online IBM.Application:db2_db2inst1_db2inst1_HADRDB-rs:linux01
         '- Offline IBM.Application:db2_db2inst1_db2inst1_HADRDB-rs:linux02
 
-# 네트워크 equivalency
+# Network equivalencies
 Online IBM.Equivalency:db2_private_network_0
     |- Online IBM.NetworkInterface:eth1:linux02
     '- Online IBM.NetworkInterface:eth1:linux01
@@ -64,4 +62,4 @@ Online IBM.Equivalency:db2_public_network_0
     '- Online IBM.NetworkInterface:eth0:linux02
 ```
 
-VIP(ServiceIP)와 HADR DB 리소스가 같은 리소스 그룹에 묶여 있어서, takeover가 일어나면 VIP도 새 primary로 함께 옮겨 갑니다.
+The VIP (ServiceIP) and the HADR database resource are in the same resource group, so on a takeover the VIP moves to the new primary together with the database.

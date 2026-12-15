@@ -1,13 +1,11 @@
-# Section actuals 수집
+# Collecting Section Actuals
 
-**한국어** | [English](./section-actuals.en.md)
+A normal explain in db2exfmt shows **estimates** only. To see how many rows each operator actually produced (actuals), collect the section and execution statistics together with an activity event monitor.
+This helps when the optimizer picks a bad plan because the statistics do not match the real data.
 
-db2exfmt의 일반 explain은 **추정치**만 보여 줍니다. 실제로 각 연산자에서 몇 건이 나왔는지(actuals)를 보려면 activity event monitor로 섹션과 실행 통계를 같이 수집합니다.
-통계가 실제 데이터와 맞지 않아 plan이 잘못 선택되는 경우를 찾을 때 유용합니다.
+## 1. Create a workload and an activity event monitor
 
-## 1. workload와 activity event monitor 만들기
-
-대상 애플리케이션 이름으로 workload를 만들고, 섹션과 값까지 수집하도록 설정합니다. 아래는 CLP(`db2bp`)에서 실행한 SQL을 대상으로 한 예입니다.
+Create a workload for the target application name and have it collect sections and values. The example below targets SQL run from the CLP (`db2bp`).
 
 ```
 db2 "create workload myworkload applname ('db2bp') collect activity data with details, section and values"
@@ -15,13 +13,13 @@ db2 "create event monitor actevmon for activities write to table"
 db2 "set event monitor actevmon state 1"
 ```
 
-## 2. 문제 SQL 실행
+## 2. Run the problem SQL
 
 ```
-# 여기서 문제 SQL 실행
+# run the problem SQL here
 ```
 
-## 3. 수집 종료와 정리
+## 3. Stop collecting and clean up
 
 ```
 db2 "set event monitor actevmon state 0"
@@ -30,9 +28,9 @@ db2 alter workload myworkload disable
 db2 drop workload myworkload
 ```
 
-## 4. 결과 테이블 export
+## 4. Export the result tables
 
-event monitor가 만든 다섯 개 테이블을 export해서 보관하거나 분석에 씁니다.
+Export the five tables created by the event monitor to keep them or to analyze them.
 
 ```
 $ db2 list tables
@@ -51,7 +49,7 @@ db2 "export to ACTIVITY_ACTEVMON.del of del select * from ACTIVITY_ACTEVMON"
 db2 "export to CONTROL_ACTEVMON.del of del select * from CONTROL_ACTEVMON"
 ```
 
-다 쓴 테이블은 지웁니다.
+Drop the tables when you are done.
 
 ```
 db2 drop table ACTIVITYMETRICS_ACTEVMON
@@ -61,12 +59,12 @@ db2 drop table ACTIVITY_ACTEVMON
 db2 drop table CONTROL_ACTEVMON
 ```
 
-## 5. actuals가 들어간 plan 보기
+## 5. View the plan with actuals
 
-수집된 activity로 `EXPLAIN_FROM_ACTIVITY`를 호출하고 db2exfmt로 포맷하면, 연산자마다 추정 행 수와 실제 행 수가 함께 나옵니다. 쿼리 하나만 빠르게 보려면 `db2caem` 도구도 같은 일을 해 줍니다.
+Call `EXPLAIN_FROM_ACTIVITY` for the collected activity and format it with db2exfmt; each operator then shows both the estimated and the actual row count. For a single query, the `db2caem` tool does the same thing for you.
 
 ```
-db2caem -d <dbname> -st "<SQL 문장>"
+db2caem -d <dbname> -st "<SQL statement>"
 ```
 
-> DPF 환경에서는 coordinator 파티션(보통 0번)에서 수집하면 됩니다.
+> In a DPF environment, collect on the coordinator partition (usually partition 0).

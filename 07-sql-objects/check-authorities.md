@@ -1,4 +1,4 @@
-# 권한(authority/privilege) 조회
+# Checking Authorities and Privileges
 
 ```
 (db2inst1@aixhost) /home2/db2inst1/testcase

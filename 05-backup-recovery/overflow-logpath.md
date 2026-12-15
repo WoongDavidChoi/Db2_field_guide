@@ -1,12 +1,10 @@
-# Overflow log path 활용
+# Using the Overflow Log Path
 
-**한국어** | [English](./overflow-logpath.en.md)
+- The overflow log path is where Db2 retrieves archived log files during a rollforward.
+- If you point it at the archive path during rollforward, the logs do not have to be copied, so rollforward is faster.
+- This does not work if the log chain is complicated and you cannot point to a single archive path.
 
-- overflow logpath는 db를 rollforward할 때, archived된 data들을 retrieve하기 위해 사용하는 path이다.
-- rollforward시에 이 경로를 archive path로 지정해주면 복사가 일어나지 않기 때문에 빠른 복사가 가능하다.
-- 그러나 만약 log chain이 복잡해져서 archive path를 하나도 지정하기 어려운 경우에는 이렇게 사용할 수 없다.
-
-<http://pic.dhe.ibm.com/infocenter/db2luw/v9r7/topic/com.ibm.db2.luw.admin.cmd.doc/doc/r0001978.html>  
+<http://pic.dhe.ibm.com/infocenter/db2luw/v9r7/topic/com.ibm.db2.luw.admin.cmd.doc/doc/r0001978.html>
 
 ```
 db2 backup db sample

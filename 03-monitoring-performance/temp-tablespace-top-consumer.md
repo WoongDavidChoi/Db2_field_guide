@@ -1,4 +1,4 @@
-# Temp tablespace를 가장 많이 쓰는 애플리케이션 찾기
+# Finding the Application That Uses the Most Temporary Table Space
 
 <https://www.youtube.com/watch?v=j7qkMDadPBE>  
 <https://www.ibm.com/support/pages/how-find-application-uses-temporary-tablespace>  

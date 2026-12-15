@@ -1,4 +1,4 @@
-# DB 경로와 DIAGPATH 확인
+# Checking Database Paths and DIAGPATH
 
 1. DBPATH, TBSP and log path  
 ```

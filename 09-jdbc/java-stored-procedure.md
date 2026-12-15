@@ -1,4 +1,4 @@
-# Java 저장 프로시저 만들고 JAR로 배포하기
+# Creating a Java Stored Procedure and Deploying It as a JAR
 
 ## 1. create tst table
 

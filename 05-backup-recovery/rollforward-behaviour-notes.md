@@ -1,4 +1,4 @@
-# Rollforward 동작 노트 (bad log, logtarget)
+# Notes on Rollforward Behavior (bad log, logtarget)
 
 1. bad log == end of logs during RF  
 This is especially important if a bad log is found during rollforward recovery, and the bad log is interpreted to mean the “end of logs”. In such cases, an undamaged backup copy of that log might be used to continue the rollforward operation through more logs.  

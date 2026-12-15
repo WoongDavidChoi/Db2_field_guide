@@ -1,4 +1,4 @@
-# 압축 옵션 종류
+# Types of Compression Options
 
 1. value compression  
 2. compress system default  

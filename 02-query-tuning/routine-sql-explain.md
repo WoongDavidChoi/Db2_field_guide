@@ -1,11 +1,9 @@
-# 프로시저/함수 안의 SQL plan 모두 수집하기
+# Collecting the Plans of Every SQL Statement Inside a Procedure or Function
 
-**한국어** | [English](./routine-sql-explain.en.md)
+SQL inside an SQL PL procedure or function is bound into a package when the routine is created.
+If explain is turned on at that point, you can see the plan of every statement in the routine with db2exfmt.
 
-SQL PL 프로시저나 함수 안의 SQL은 루틴이 만들어질 때 패키지로 bind됩니다.
-이때 explain 옵션을 켜 두면 루틴 안의 모든 SQL plan을 db2exfmt로 볼 수 있습니다.
-
-## 1. explain 옵션 켜기
+## 1. Turn on the explain options
 
 ```
 db2stop force
@@ -16,15 +14,15 @@ db2 connect to sample
 db2 "CALL SYSPROC.SET_ROUTINE_OPTS('EXPLAIN ALL')"
 ```
 
-> 주의: 이 db2set을 먼저 설정한 상태에서 `db2sampl`로 샘플 DB를 만들면 에러가 납니다. DB를 만든 뒤에 설정하세요.
+> Note: if this db2set is in place before you create the sample database with `db2sampl`, you get an error. Set it after the database is created.
 
-explain 테이블이 없다면 먼저 만듭니다.
+Create the explain tables first if they do not exist.
 
 ```
 db2 -tf $HOME/sqllib/misc/EXPLAIN.DDL
 ```
 
-## 2. 루틴 만들기
+## 2. Create the routine
 
 ```
 $ cat func.db2
@@ -48,12 +46,12 @@ $ db2 -td@ -f func.db2
 DB20000I  The SQL command completed successfully.
 ```
 
-## 3. 루틴의 패키지 이름 찾기
+## 3. Find the routine's package name
 
 ```
 db2 "select deps.bschema SCHEMA, procs.routinename ROUTINE, deps.bname PACKAGE, procs.valid VALID
      from sysibm.sysdependencies deps, sysibm.sysroutines procs
-     where deps.dtype = 'F'        -- 프로시저라면 'P'
+     where deps.dtype = 'F'        -- 'P' for a procedure
        and deps.btype = 'K'
        and procs.specificname  = deps.dname
        and procs.routineschema = deps.dschema
@@ -64,13 +62,13 @@ SCHEMA     ROUTINE    PACKAGE      VALID
 DB2INST1   SP_TEST    P1530506853
 ```
 
-## 4. 패키지 이름으로 db2exfmt
+## 4. Run db2exfmt on the package
 
 ```
 db2exfmt -d sample -e db2inst1 -s db2inst1 -w -1 -n P1530506853 -g -# 0 -o db2exfmt.out
 ```
 
-루틴 안의 SQL이 각각 하나의 섹션으로 나옵니다.
+Each SQL statement in the routine appears as its own section.
 
 ```
 ---------------- STATEMENT 8  SECTION 1 ----------------
@@ -87,4 +85,4 @@ select 100000 into :HV00010 :HI00010
 from SYSIBM.SYSDUMMY1
 ```
 
-루틴의 패키지 이름만 빠르게 찾는 다른 방법은 [../07-sql-objects/routine-package-name.md](../07-sql-objects/routine-package-name.md)를 참고하세요.
+For a quicker way to find just a routine's package name, see [../07-sql-objects/routine-package-name.md](../07-sql-objects/routine-package-name.md).

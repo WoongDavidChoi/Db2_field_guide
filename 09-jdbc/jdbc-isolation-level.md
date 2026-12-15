@@ -1,4 +1,4 @@
-# JDBC isolation level과 실제 적용 확인
+# JDBC Isolation Levels and Verifying What Is Applied
 
 <https://www.ibm.com/docs/en/db2/11.5?topic=applications-data-server-driver-jdbc-sqlj-isolation-levels>  
 JDBC value  

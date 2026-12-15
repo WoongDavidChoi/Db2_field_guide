@@ -1,4 +1,4 @@
-# 특정 에러 시점에 db2trc 자동 덤프/중지 (db2pdcfg + db2cos)
+# Automatically Dumping/Stopping db2trc on a Specific Error (db2pdcfg + db2cos)
 
 1) change db2cos script to collect data.  
 
@@ -33,7 +33,7 @@ db2pdcfg -catch diagstr="no remote app resttable data found" -count 1
 
 4) Once data is collected, upload db2support.zip, db2pd and trace output.  
 
-참고  
+Notes  
 
 1. Ensure DIAGPATH has enough space, update it as needed.  
 2. make backup copy of db2cos.bat in IBM\sqllib\bin and modify as follows. (Windows)  

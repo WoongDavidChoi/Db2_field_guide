@@ -1,26 +1,24 @@
-# snapcore: 왜 필요하고 어떻게 쓰나
+# snapcore: Why You Need It and How to Use It
 
-**한국어** | [English](./aix-snapcore.en.md)
+## Why a core file alone is not enough
 
-## 왜 core 파일만으로는 부족한가
+A core file contains the memory (text and data) of the dead process, but **not the symbol tables (function and variable names) of the shared libraries it used.**
+Without exactly the same libraries as the system that produced the core, a debugger on another system cannot turn stack addresses into function names.
 
-core 파일에는 죽은 프로세스의 메모리(text와 data)가 들어 있지만, **공유 라이브러리의 심볼 테이블(함수 이름, 변수 이름)은 들어 있지 않습니다.**
-그래서 core를 만든 시스템과 똑같은 라이브러리가 없으면, 다른 시스템에서 디버거로 열었을 때 스택의 주소를 함수 이름으로 바꿀 수 없습니다.
+AIX `snapcore` bundles the core file, the executable, and **the libraries the core refers to**. That is why cores are sent to Db2 support as a snapcore archive.
 
-AIX의 `snapcore`는 core 파일, 실행 파일, 그리고 core가 참조하는 **라이브러리들을 함께** 묶어 줍니다. 그래서 Db2 support에 core를 보낼 때는 snapcore로 묶어서 보냅니다.
+## See it for yourself: function addresses come from the library
 
-## 직접 확인해 보기: 함수 주소는 라이브러리에서 온다
+Say the sample program `game` uses the `subwin` function from the curses library. (The output below is from Solaris SPARC.)
 
-예제 프로그램 `game`이 curses 라이브러리의 `subwin` 함수를 쓴다고 합시다. (아래 출력은 Solaris SPARC에서 실습한 것입니다.)
-
-**1. 실행 파일에서 `subwin`은 정의되지 않은(UNDEF) 외부 심볼입니다.**
+**1. In the executable, `subwin` is an undefined (UNDEF) external symbol.**
 
 ```
 $ nm game | grep subwin
 [104]   |0x000100103ba0|0x000000000000|FUNC |GLOB |0    |UNDEF  |subwin
 ```
 
-**2. 실행 파일이 링크한 라이브러리를 확인하고, 그중 어디에 `subwin`이 있는지 찾습니다.**
+**2. List the libraries the executable links against and find the one that defines `subwin`.**
 
 ```
 $ ldd game
@@ -33,9 +31,9 @@ $ nm -xv /lib/64/libcurses.so.1 | grep subwin
 [2939]  |0x00000001f0c0|0x00000000002c|FUNC |GLOB |0    |9      |subwin
 ```
 
-라이브러리 안에서 `subwin`의 offset은 `0x1f0c0`, 크기는 `0x2c`입니다. (Shndx 9는 `.text` 섹션입니다. `elfdump`의 Section Header[9]와 같습니다.)
+Inside the library, `subwin` is at offset `0x1f0c0` with size `0x2c`. (Shndx 9 is the `.text` section, the same as Section Header[9] in `elfdump`.)
 
-**3. 실행 중인 프로세스에서 라이브러리가 매핑된 시작 주소를 찾습니다.**
+**3. Find the address where the library is mapped in the running process.**
 
 ```
 $ pmap <pid>
@@ -44,7 +42,7 @@ FFFFFFFF7F400000        192K r-x--  /lib/sparcv9/libcurses.so.1
 ...
 ```
 
-**4. 시작 주소 + offset = 프로세스 안에서의 함수 주소**
+**4. Mapping start + offset = address of the function inside the process**
 
 ```
 0xFFFFFFFF7F400000 + 0x1F0C0 = 0xFFFFFFFF7F41F0C0
@@ -54,9 +52,9 @@ FFFFFFFF7F400000        192K r-x--  /lib/sparcv9/libcurses.so.1
 0xffffffff7f41f0d0: subwin+0x0010:       0x9a22c001 0x8210000f 0x973b6000 0x8a230004
 ```
 
-라이브러리 파일에서 같은 offset을 `dd`로 잘라 `od -x`로 보면 같은 바이트가 나옵니다. 즉 디버거가 주소를 `subwin`이라는 이름으로 바꿔 보여 줄 수 있는 것은 라이브러리 파일 덕분입니다.
+If you cut the same offset out of the library file with `dd` and look at it with `od -x`, you get the same bytes. The debugger can show that address as `subwin` only because it has the library file.
 
-## snapcore 실습 (AIX)
+## snapcore hands-on (AIX)
 
 ```
 $ cat segfault.c
@@ -84,7 +82,7 @@ pass1() in progress ....
 Snapcore completed successfully. Archive created in /work/tstsnapcore.
 ```
 
-만들어진 아카이브를 풀어 보면 core와 실행 파일 외에 OS 정보가 같이 들어 있습니다.
+When you unpack the archive, it contains OS information along with the core and the executable.
 
 ```
 $ uncompress snapcore_17432578.pax.Z
@@ -93,4 +91,4 @@ $ ls
 README  core  errpt.out  lslpp.out  segfault  usr/
 ```
 
-`usr/` 아래에 core가 참조한 라이브러리들이 같은 경로 구조로 들어 있습니다. 이 아카이브를 다른 AIX 시스템에서 풀고 dbx로 열면 원래 시스템과 같은 심볼로 스택을 볼 수 있습니다. dbx로 보는 방법은 [aix-core-to-dbx.md](aix-core-to-dbx.md)를 참고하세요.
+The libraries referenced by the core are under `usr/` with the same directory structure. Unpack the archive on another AIX system, open it with dbx, and you see the stack with the same symbols as on the original system. For how to read it in dbx, see [aix-core-to-dbx.md](aix-core-to-dbx.md).

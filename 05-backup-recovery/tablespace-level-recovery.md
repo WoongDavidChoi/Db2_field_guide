@@ -1,4 +1,4 @@
-# 테이블스페이스 레벨 restore와 rollforward 시나리오
+# Table Space-Level Restore and Rollforward Scenarios
 
 Scenario  
 Setting  

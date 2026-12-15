@@ -1,4 +1,4 @@
-# db2trc 기본 사용법
+# db2trc Basics
 
 ## full db2trc
 

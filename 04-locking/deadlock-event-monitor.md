@@ -35,7 +35,7 @@ db2 +c "update deadlocktst2 set c1=3 where c1=1"
 In A session  
 ```
 db2 +c "update deadlocktst2 set c1=4 where c1=2"
->>>>> 해당 row(c1 c2)가 어떻게 변경될 지 모르기 때문에 scan하던 중에 lock이 걸리게 된다.
+>>>>> There is no way to know how that row (c1 c2) will be changed, so this session hits the lock during the scan.
 ```
 
 In B session  

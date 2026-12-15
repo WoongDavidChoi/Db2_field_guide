@@ -1,16 +1,11 @@
-# Set integrity pending 재현
+# Reproducing Set Integrity Pending
 
-**한국어** | [English](./set-integrity-pending.en.md)
+**Set integrity pending** is the state a table is put in when the integrity of related tables (foreign keys, MQTs, check constraints, ...) has not been verified yet.
 
-```
-set Integrity pending
-```
+- If a parent table goes into set integrity pending, its child tables go into the pending state too.
+- The script below loads rows into a child table with `SET INTEGRITY PENDING CASCADE DEFERRED`, checks the state in SYSCAT.TABLES, and then releases it with `SET INTEGRITY ... IMMEDIATE UNCHECKED`.
 
-- 여러 개의 table들이 연관되어 있는데, (e.g foreign key, MQT, check constraint...) 그것들의 integrity(고결성?)가 정확히 정리되지 않아서 생기는 pending 상태
-
-- 기본적으로 parent table이 pending 상태가 되면 child table들도 같이 pending 상태가 됩니다.
-
-example code  
+Example script  
 ```
 #!/usr/bin/ksh
 

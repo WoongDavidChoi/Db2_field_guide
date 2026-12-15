@@ -1,4 +1,4 @@
-# LIST HISTORY 코드표
+# LIST HISTORY Code Reference
 
 <https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0001991.html>  
 

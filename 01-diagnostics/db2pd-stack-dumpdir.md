@@ -1,4 +1,4 @@
-# db2pd -stack all dumpdir로 스택 수집
+# Collecting Stacks with db2pd -stack all dumpdir
 
 ```
 db2pd -stack all dumpdir=/work/study/stack

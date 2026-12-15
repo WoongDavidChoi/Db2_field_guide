@@ -1,6 +1,6 @@
-# MON_GET 결과를 export해서 다른 DB에서 분석
+# Exporting MON_GET Results and Analyzing Them in Another Database
 
--- 분석용 DB는 데이터를 수집한 DB와 같은 Db2 레벨로 맞춘다  
+-- Use the same Db2 level for the analysis database as for the database the data was collected from  
 
 ```
 -- Create mon_get table to insert collected data

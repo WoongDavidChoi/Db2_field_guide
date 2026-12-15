@@ -1,4 +1,4 @@
-# DB2_EVALUNCOMMITTED 동작 비교
+# Comparing DB2_EVALUNCOMMITTED Behavior
 
 ### 1. Normal behavior
 

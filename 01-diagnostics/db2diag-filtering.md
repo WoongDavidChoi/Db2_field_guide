@@ -1,4 +1,4 @@
-# db2diag 로그 필터링
+# Filtering the db2diag Log
 
 <https://www.ibm.com/docs/en/db2/11.5.x?topic=commands-db2diag-db2diag-logs-analysis-tool>  
 

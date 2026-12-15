@@ -1,4 +1,4 @@
-# 백업 진행 상황 모니터링
+# Monitoring Backup Progress
 
 <https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.admin.ha.doc/doc/t0070439.html>  
 

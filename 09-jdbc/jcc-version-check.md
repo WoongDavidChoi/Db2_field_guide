@@ -1,4 +1,4 @@
-# JDK와 JCC 드라이버 버전 확인
+# Checking the JDK and JCC Driver Versions
 
 ```
 java.version.check.md
